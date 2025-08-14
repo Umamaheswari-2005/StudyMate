@@ -11,7 +11,7 @@ from transformers import pipeline
 import sentencepiece  # Required for some translation models
 
 # 🔐 Hugging Face API Key
-os.environ["HF_API_KEY"] = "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"
+os.environ["HF_API_KEY"] = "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"
 HEADERS = {"Authorization": f"Bearer {os.environ['HF_API_KEY']}"}
 
 # 🧠 Model Initialization
@@ -101,7 +101,7 @@ def translate_from_en(text):
 def query_granite(prompt, model_id):
     try:
         response = requests.post(
-            f"https://api-inference.huggingface.co/models/{model_id}",
+            f"https://huggingface.co/{model_id}",
             headers=HEADERS,
             json={"inputs": prompt}
         )
@@ -138,7 +138,7 @@ You are a helpful coding assistant. Generate Python code to solve the following 
 
 Explain the code briefly.
 """
-            answer = query_granite(prompt, "ibm-granite/granite-8b-code-instruct-4k")
+            answer = query_granite(prompt, " ibm-granite/granite-3.3-8b-instruct")
 
         else:
             context = ""
